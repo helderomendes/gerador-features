@@ -3,13 +3,86 @@
 @tailwind utilities;
 
 @layer base {
-  html { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
-  body { @apply bg-gray-950 text-gray-100; }
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-surface-0 text-ink-0;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(28,122,253,0.05), transparent 50%),
+      radial-gradient(circle at 85% 100%, rgba(94,247,80,0.025), transparent 50%);
+    background-attachment: fixed;
+  }
+  *:focus { outline: none; }
+  *:focus-visible { outline: 2px solid rgba(28,122,253,0.5); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: rgba(28,122,253,0.3); color: #FAFBFF; }
+}
+
+@layer components {
+  .input-base {
+    @apply w-full bg-surface-2 border border-border-subtle rounded-lg px-3 py-2 text-sm text-ink-0
+           placeholder:text-ink-3 transition-all duration-150
+           hover:border-border focus:border-revi-blue focus:bg-surface-3
+           focus:shadow-glow-blue;
+  }
+  .input-error {
+    @apply border-red-500/50 bg-red-950/20 focus:border-red-500 focus:shadow-none;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg
+           text-sm font-medium text-white bg-revi-blue
+           transition-all duration-150
+           hover:bg-revi-blue/90 hover:shadow-glow-blue
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md
+           text-xs font-medium text-ink-1
+           border border-border-subtle bg-surface-2
+           transition-all duration-150
+           hover:bg-surface-3 hover:border-border hover:text-ink-0;
+  }
+  .btn-icon {
+    @apply inline-flex items-center justify-center w-7 h-7 rounded-md text-ink-2
+           transition-colors duration-150 hover:bg-surface-3 hover:text-ink-0;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-2xs font-semibold
+           uppercase tracking-wider transition-all duration-150;
+  }
+  .chip-selectable {
+    @apply chip cursor-pointer border;
+  }
+  .card {
+    @apply bg-surface-1 border border-border-subtle rounded-xl shadow-card;
+  }
+  .section-label {
+    @apply text-2xs font-semibold uppercase tracking-[0.12em] text-ink-2;
+  }
 }
 
 @layer utilities {
-  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
   .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
-  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-gray-700 rounded-full; }
-  .scrollbar-thin::-webkit-scrollbar-thumb:hover { @apply bg-gray-500; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.06);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); background-clip: padding-box; }
+  .text-gradient-revi {
+    background: linear-gradient(135deg, #FFFFFF 0%, #5EF750 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .glow-divider {
+    background: linear-gradient(90deg, transparent, rgba(94,247,80,0.3), transparent);
+    height: 1px;
+  }
 }
